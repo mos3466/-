@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>هَبّة | لعبة الجَمعة</title>
+<meta name="claude:search" content="Habba is an Arabic Saudi multiplayer party game prototype. Players create or join a room, write funny answers, vote and climb a leaderboard over 8 rounds. Bright bold design with Sadu-inspired patterns.">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;900&family=Lalezar&family=Bagel+Fat+One&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#F8E9C9;--sun:#FFC81F;--orange:#F4631E;--blue:#1D3DB8;--green:#0C8A57;--ink:#211C19;--paper:#FFF8E8;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--sand);color:var(--ink);font:400 16px/1.7 Alexandria,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.d{font-family:Lalezar,Alexandria,sans-serif;font-weight:400;line-height:1.15}
+.en{font-family:'Bagel Fat One',system-ui;direction:ltr;unicode-bidi:isolate}
+h1{font-size:clamp(5rem,17vw,13rem);line-height:.98}
+h2{font-size:clamp(2.8rem,8vw,6rem)}
+h3{font-size:2rem}
+.wrap{max-width:1180px;margin:auto;padding:0 20px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;padding:12px}
+nav>div{display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);border-radius:99px;padding:8px 20px 8px 8px;max-width:1150px;margin:auto}
+.logo{font:2rem Lalezar;cursor:pointer;background:0;border:0;color:inherit}
+.logo small{font:.8rem 'Bagel Fat One';color:var(--sun);margin-inline-start:8px}
+.sp{flex:1}
+button,input{font:inherit}
+.btn{border:3px solid var(--ink);border-radius:99px;padding:10px 26px;font-weight:900;cursor:pointer;background:var(--sun);color:var(--ink);box-shadow:0 6px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-3px) rotate(-2deg);box-shadow:0 9px 0 var(--ink)}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.o{background:var(--orange)}.g{background:var(--green);color:#fff}.w{background:var(--paper)}.b{background:var(--blue);color:#fff}
+.sm{padding:5px 16px;font-size:.85rem;box-shadow:0 4px 0 var(--ink)}
+:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.sadu{height:44px;border-block:4px solid var(--ink);background:var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='36'%3E%3Cpath fill='%23F4631E' d='M0 36 18 0l18 36z'/%3E%3Cpath fill='%23211C19' d='M10 36 18 20l8 16z'/%3E%3Cpath fill='%231D3DB8' d='M54 4l14 14-14 14-14-14z'/%3E%3Cpath fill='%23FFC81F' d='M54 12l6 6-6 6-6-6z'/%3E%3C/svg%3E") repeat-x}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding-block:40px 60px;position:relative}
+.hero h1 span{display:block}
+.hero h1 .l2{color:var(--orange);padding-inline-start:.6em}
+.hero p{font-size:1.25rem;max-width:32ch;margin:20px 0 28px;font-weight:600}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;background:var(--blue);color:#fff;border-radius:99px;padding:4px 18px;rotate:-5deg;font-family:'Bagel Fat One';direction:ltr}
+.stage{background:var(--blue);border-radius:220px 220px 36px 36px;border:4px solid var(--ink);min-height:500px;position:relative;color:#fff;text-align:center;padding:80px 20px 20px}
+.stage .card{color:var(--ink);rotate:-4deg;font:2rem/1.3 Lalezar}
+.bubble{position:absolute;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:22px 22px 4px 22px;padding:6px 16px;font-weight:900;animation:bob 4s ease-in-out infinite}
+.float{position:absolute;pointer-events:none;animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -14px}}
+.av{display:inline-block;width:64px;height:64px;flex:none;vertical-align:middle}
+.av svg{width:100%;height:100%}
+.crowd{display:flex;justify-content:center;margin-top:36px}
+.crowd .av{width:80px;height:80px;margin-inline:-8px;animation:bob 3s ease-in-out infinite}
+.marq{overflow:hidden;direction:ltr;padding:36px 0}
+.track{display:flex;gap:20px;width:max-content;animation:slide 35s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+.char{width:210px;height:270px;border:4px solid var(--ink);border-radius:110px 110px 28px 28px;display:grid;place-items:center;align-content:center;position:relative;rotate:-4deg;transition:rotate .3s,scale .3s}
+.char:nth-child(even){rotate:4deg;border-radius:28px}
+.char:hover{rotate:0deg;scale:1.05}
+.char .av{width:150px;height:150px}
+.char b{background:var(--paper);border:3px solid var(--ink);border-radius:99px;padding:2px 16px;direction:rtl}
+section.big{padding-block:80px}
+.steps{display:grid;gap:18px;margin-top:40px}
+.step{display:flex;gap:24px;align-items:center;border:4px solid var(--ink);border-radius:40px;padding:20px 34px;background:var(--sun);width:min(100%,800px)}
+.step:nth-child(2){background:var(--orange);margin-inline:auto}
+.step:nth-child(3){background:var(--paper);margin-inline-start:auto}
+.step .d{font-size:6rem}
+.feat{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;margin-top:36px}
+.card{background:var(--paper);border:4px solid var(--ink);border-radius:32px;padding:26px}
+.feat .card{grid-column:span 2;transition:translate .2s,rotate .2s}
+.feat .card:hover{translate:0 -8px;rotate:-2deg}
+.feat .card:first-child{grid-column:span 4;background:var(--green);color:#fff}
+.feat .card:last-child{grid-column:span 6;background:var(--sun)}
+.feat .card:first-child h3{font-size:4rem}
+.band{background:var(--blue);color:#fff;border-block:4px solid var(--ink)}
+.phones{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:40px}
+.phone{width:240px;min-height:390px;background:var(--sand);color:var(--ink);border:10px solid var(--ink);border-radius:40px;padding:22px 16px;text-align:center}
+.phone:nth-child(2){translate:0 34px;background:var(--sun)}
+.phone i{display:block;font-style:normal;background:var(--paper);border:3px solid var(--ink);border-radius:18px;margin-top:10px;padding:8px;font-weight:600}
+.cta{background:var(--orange);text-align:center;padding:90px 20px}
+.cta h2{font-size:clamp(4rem,14vw,11rem)}
+.screen{animation:in .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes in{from{opacity:0;transform:translateY(30px) scale(.97)}}
+.game{max-width:820px;margin:auto;padding:24px 16px 80px;text-align:center}
+.game h2{margin-bottom:16px}
+.game .card{margin-top:18px}
+input{width:100%;border:4px solid var(--ink);border-radius:20px;padding:14px 18px;background:#fff;color:var(--ink);text-align:center;font-weight:600;margin-block:8px 16px}
+.code{font:clamp(3.5rem,16vw,7rem) 'Bagel Fat One';letter-spacing:.12em;direction:ltr;color:var(--blue)}
+.players{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.pl{background:var(--paper);border:3px solid var(--ink);border-radius:24px;padding:12px;font-weight:600;animation:in .4s}
+.pl .av{display:block;margin:auto}
+.meter{height:18px;border:3px solid var(--ink);border-radius:99px;background:#fff;overflow:hidden;margin-block:14px}
+.meter i{display:block;height:100%;background:var(--green);transition:width 1s linear}
+.prompt{background:var(--blue)!important;color:#fff;font:clamp(2rem,6vw,3.4rem)/1.35 Lalezar;rotate:-1.5deg}
+.opt{display:block;width:100%;margin-top:16px;border-radius:24px;font-size:1.2rem}
+.rank{display:flex;align-items:center;gap:12px;background:var(--paper);border:3px solid var(--ink);border-radius:99px;padding:6px 20px 6px 8px;margin-top:10px;font-weight:900}
+.rank:first-of-type{background:var(--sun)}
+.err{color:#A32B00;font-weight:900;min-height:1.7em}
+footer{background:var(--ink);color:var(--paper);text-align:center;padding:30px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.feat .card{grid-column:span 6!important}.step{flex-direction:column;align-items:flex-start;gap:0}nav .hide{display:none}.phone:nth-child(2){translate:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.marq{overflow-x:auto}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+<body>
+<nav><div>
+<button class="logo" data-a="home">هَبّة<small class="en">HABBA</small></button>
+<span class="sp"></span>
+<button class="btn w sm hide" data-a="how">كيف نلعب؟</button>
+<button class="btn w sm" data-a="join">ادخل بكود</button>
+<button class="btn sm" data-a="create">سوّ غرفة</button>
+</div></nav>
+<main id="app"></main>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const COL=['#F4631E','#FFC81F','#1D3DB8','#0C8A57','#E8476A','#7A4BC2'];
+/* original characters: blob faces with woven headbands */
+function av(i){const c=COL[i%6],h=COL[(i+2)%6];return `<span class="av" aria-hidden="true"><svg viewBox="0 0 100 100"><path fill="${c}" stroke="#211C19" stroke-width="4" d="M12 92V48C12 20 30 8 50 8s38 12 38 40v44z"/><path fill="${h}" stroke="#211C19" stroke-width="3" d="M14 30h72l2 13H12z"/><path fill="#FFF8E8" d="M22 41l6-9 6 9zM44 41l6-9 6 9zM66 41l6-9 6 9z"/><circle cx="37" cy="59" r="8" fill="#fff"/><circle cx="64" cy="59" r="8" fill="#fff"/><circle cx="${37+i%3*2-2}" cy="60" r="4"/><circle cx="${64+i%3*2-2}" cy="60" r="4"/><path fill="${i%2?'#211C19':'none'}" stroke="#211C19" stroke-width="4" stroke-linecap="round" d="M38 74q12 ${8+i%3*4} 24 0"/></svg></span>`}
+
+const PROMPTS=['أغرب عذر للتأخير عن الدوام؟','لو الكبسة تتكلم، وش بتقول؟','اسم مقهى ما أحد بيدخله','رسالة ما تبي أمك تقراها','اختراع سعودي نحتاجه بكرة','أسوأ هدية في العيد','عنوان فيلم عن زحمة الرياض','وش يقول قطو الحارة لأصحابه؟','قانون جديد لو صرت المدير','أغرب شي تلقاه في شنطة السيارة','اسم قروب العائلة الحقيقي','جملة تخلي المجلس كله يسكت'];
+const BOTS=['سعود','نورة','فيصل','لمى','تركي','ريم'];
+const PRE='habba-ksa-v1-';
+let peer,link,G,conns={},loop,sig='',isHost=false,myName='',lastMsg=0,watch;
+let key;try{key=sessionStorage.getItem('habba-key')}catch(e){}
+if(!key){key=Math.random().toString(36).slice(2);try{sessionStorage.setItem('habba-key',key)}catch(e){}}
+function leave(){clearInterval(loop);clearInterval(watch);peer&&peer.destroy();peer=link=G=null;conns={};sig=''}
+function show(html){app.innerHTML=`<div class="screen">${html}</div>`;scrollTo({top:0,behavior:'instant'})}
+const game=html=>show(`<div class="game">${html}</div>`);
+const fail=t=>{leave();game(`<h2>${t}</h2><button class="btn o" data-a="join">حاول مرة ثانية</button> <button class="btn w" data-a="home">الرئيسية</button>`)};
+function home(){
+const names=BOTS.slice(0,6);
+const chars=names.map((n,i)=>`<div class="char" style="background:${COL[(i+3)%6]}">${av(i)}<b>${n}</b></div>`).join('');
+show(`<div class="wrap hero">
+<div><span class="tag">party game, made in Saudi</span>
+<h1><span>الجَمعة</span><span class="l2">صارت هَبّة!</span></h1>
+<p>أسئلة تضحّك، أجوبة من راسكم، وتصويت ما يرحم. من 3 إلى 10 لاعبين و8 جولات.</p>
+<div class="row"><button class="btn o" data-a="join">العب الحين</button><button class="btn" data-a="create">سوّ غرفة</button></div></div>
+<div class="stage"><span class="bubble" style="top:40px;right:-6px">ههههه لا!</span><span class="bubble" style="top:230px;left:-6px;animation-delay:-2s">صوّتوا لي</span>
+<div class="card">أغرب عذر للتأخير عن الدوام؟</div><div class="crowd">${[0,1,2,3].map(av).join('')}</div><p class="d" style="font-size:3rem;margin:12px auto">مين الأظرف؟</p></div>
+<svg class="float" style="width:70px;top:10px;left:42%" viewBox="0 0 10 10"><path fill="#0C8A57" d="M5 0l1.3 3.7L10 5 6.3 6.3 5 10 3.7 6.3 0 5l3.7-1.3z"/></svg></div>
+<div class="sadu"></div>
+<div class="marq" aria-label="شخصيات اللعبة"><div class="track">${chars+chars}</div></div>
+<section class="big wrap" id="how"><h2>ثلاث خطوات<br>وتبدأ الهوشة</h2><div class="steps">
+<div class="step"><span class="d">١</span><div><h3>اجمعوا الشلة</h3>المضيف يسوي غرفة ويرسل الكود للباقين.</div></div>
+<div class="step"><span class="d">٢</span><div><h3>اكتب جوابك</h3>سؤال واحد للكل، وكل واحد يجاوب بسرّية.</div></div>
+<div class="step"><span class="d">٣</span><div><h3>صوّتوا للأظرف</h3>كل صوت بمئة نقطة، وما تقدر تصوّت لنفسك.</div></div></div></section>
+<section class="wrap feat">
+<div class="card"><h3>المضيف هو الكبير</h3>يبدأ اللعبة، يحدد الوقت، يوقّف المؤقت، ويطلّع اللي يخرّب.</div>
+<div class="card"><h3>دخول ضيف</h3>اكتب اسمك وبس.</div>
+<div class="card"><h3>رابط دعوة</h3>أرسله بالقروب ويدخلون.</div>
+<div class="card"><h3>8 جولات</h3>قصيرة وسريعة.</div>
+<div class="card"><h3>عربي من أول حرف</h3>أسئلة بلهجتنا وعن يومياتنا، مو ترجمة.</div></section>
+<section class="band big"><div class="wrap"><h2>كل واحد بجواله<br>والضحكة وحدة</h2><div class="phones">
+<div class="phone"><h3>اكتب</h3>اسم مقهى ما أحد بيدخله<i>قهوة على ما تفرج</i></div>
+<div class="phone"><h3>صوّت</h3><i>فنجال وزعل</i><i style="background:var(--green);color:#fff">قهوة على ما تفرج</i><i>بن أمس</i></div>
+<div class="phone"><h3>فُز</h3>${av(1)}<i>نورة 700</i><i>سعود 500</i><i>أنت 400</i></div></div></div></section>
+<div class="sadu"></div>
+<section class="cta"><h2>يلّا<br>نلعب؟</h2><div class="row" style="justify-content:center;margin-top:24px"><button class="btn" data-a="create">سوّ غرفة</button><button class="btn w" data-a="join">ادخل بكود</button></div></section>
+<footer><span class="d" style="font-size:2rem">هَبّة</span><br>كل واحد من جواله.</footer>`)}
+
+
+function entry(join){leave();const pre=new URLSearchParams(location.search).get('room')||'';
+game(`<h2>${join?'ادخل الغرفة':'غرفة جديدة'}</h2><div class="card">${join?`<label for="code">كود الغرفة</label><input id="code" inputmode="numeric" maxlength="4" dir="ltr" value="${esc(pre)}">`:''}
+<label for="nm">اسمك في اللعبة</label><input id="nm" maxlength="14" value="${esc(myName)}"><div class="err" id="err" role="alert"></div>
+<button class="btn o" data-a="${join?'doJoin':'doHost'}">${join?'دخول':'سوّ الغرفة'}</button></div>`)}
+function readName(){myName=$('#nm').value.trim();if(!myName)$('#err').textContent='اكتب اسمك أول';
+if(!window.Peer){$('#err').textContent='تعذّر تحميل مكتبة الاتصال، تأكد من النت وحدّث الصفحة';return false}return !!myName}
+
+/* ---------- host: owns the whole game state ---------- */
+function host(tries=0){const code=String(1000+Math.random()*9000|0);isHost=true;
+game('<h2>نجهّز الغرفة…</h2>');
+peer=new Peer(PRE+code);
+peer.on('open',()=>{if(G)return;G={code,phase:'lobby',round:0,secs:45,left:0,paused:false,deck:[],players:[{id:key,name:myName,i:0,score:0,seen:0}],answers:[]};
+loop=setInterval(tick,1000);navigator.wakeLock?.request('screen').catch(()=>{});sync()});
+peer.on('connection',c=>{c.on('data',m=>receive(c,m));c.on('close',()=>{if(c.pid&&conns[c.pid]==c){delete conns[c.pid];drop(c.pid)}})});
+peer.on('disconnected',()=>{if(peer&&!peer.destroyed)peer.reconnect()});
+peer.on('error',e=>{if(e.type=='unavailable-id'&&tries<5){peer.destroy();host(tries+1)}else if(!G)fail('ما قدرنا نسوي الغرفة')})}
+const online=p=>p.id==key||!!conns[p.id];
+function drop(id){if(!G)return;if(G.phase=='lobby')G.players=G.players.filter(p=>p.id!=id);check();sync()}
+function receive(c,m){if(!G||!m)return;
+if(m.t=='join'){const id=String(m.key),name=String(m.name).trim().slice(0,14);
+let p=G.players.find(p=>p.id==id);
+if(!p){if(G.players.length>=10)return c.send({t:'no',why:'الغرفة ممتلئة'});
+if(!name||G.players.some(p=>p.name==name))return c.send({t:'no',why:'الاسم مأخوذ، اختر غيره'});
+p={id,name,i:Math.max(...G.players.map(p=>p.i))+1,score:0};G.players.push(p)}
+if(p.id==key)return;c.pid=id;conns[id]=c;p.seen=Date.now();return sync()}
+const p=G.players.find(p=>p.id==c.pid);if(!p)return;p.seen=Date.now();act(p,m)}
+function act(p,m){if(m.round!==G.round)return;
+if(m.t=='answer'&&G.phase=='write'&&!G.answers.some(a=>a.by==p.id)){const t=String(m.text).trim().slice(0,50);if(!t)return;G.answers.push({by:p.id,t,votes:[]})}
+else if(m.t=='vote'&&G.phase=='vote'){const a=G.answers[m.k];if(!a||a.by==p.id||voted(p.id))return;a.votes.push(p.id)}
+else return;check();sync()}
+const voted=id=>G.answers.some(a=>a.votes.includes(id));
+const canVote=p=>G.answers.some(a=>a.by!=p.id);
+function check(){const on=G.players.filter(online);
+if(G.phase=='write'&&on.every(p=>G.answers.some(a=>a.by==p.id)))toVote();
+else if(G.phase=='vote'&&on.filter(canVote).every(p=>voted(p.id)))toResult()}
+function toVote(){G.answers.sort(()=>Math.random()-.5);G.phase='vote';G.left=30;G.paused=false;if(G.answers.length<2)toResult()}
+function toResult(){G.phase='result';G.answers.forEach(a=>{const p=G.players.find(p=>p.id==a.by);if(p)p.score+=a.votes.length*100})}
+function nextRound(){if(!G.deck.length)G.deck=[...PROMPTS].sort(()=>Math.random()-.5);G.prompt=G.deck.pop();G.answers=[];G.phase='write';G.left=G.secs;G.paused=false}
+function start(){if(G.players.length<3)return;G.players.forEach(p=>p.score=0);G.round=1;nextRound()}
+function tick(){Object.entries(conns).forEach(([id,c])=>{const p=G.players.find(p=>p.id==id);if(p&&Date.now()-p.seen>20000){delete conns[id];c.close();drop(id)}});
+if((G.phase=='write'||G.phase=='vote')&&!G.paused&&--G.left<=0)G.phase=='write'?toVote():toResult();sync()}
+/* each player gets their own view: authors stay hidden until results */
+function view(p){const res=G.phase=='result';
+return{code:G.code,phase:G.phase,round:G.round,secs:G.secs,left:G.left,paused:G.paused,prompt:G.prompt,me:p.i,
+players:G.players.map((q,k)=>({name:q.name,i:q.i,score:q.score,on:online(q),host:k==0})),
+done:G.phase=='write'?G.answers.some(a=>a.by==p.id):voted(p.id),count:G.phase=='write'?G.answers.length:G.answers.reduce((n,a)=>n+a.votes.length,0),
+answers:G.phase=='write'?[]:G.answers.map(a=>({t:a.t,mine:a.by==p.id,by:res?G.players.find(q=>q.id==a.by)?.name:null,votes:res?a.votes.length:0}))}}
+function sync(){if(!G)return;G.players.forEach(p=>{const c=conns[p.id];if(c&&c.open)c.send({t:'state',v:view(p)})});render(view(G.players[0]))}
+
+/* ---------- player ---------- */
+function join(code){leave();isHost=false;game('<h2>نتصل بالغرفة…</h2>');
+peer=new Peer();lastMsg=Date.now();
+peer.on('open',()=>{if(link)return;link=peer.connect(PRE+code,{reliable:true});
+link.on('open',()=>link.send({t:'join',key,name:myName}));
+link.on('data',m=>{lastMsg=Date.now();if(m.t=='no')return fail(esc(m.why));link.send({t:'hi'});render(m.v)});
+link.on('close',()=>fail('انقطع الاتصال بالمضيف'))});
+peer.on('error',e=>fail(e.type=='peer-unavailable'?'ما لقينا غرفة بهذا الكود':'تعذّر الاتصال'));
+watch=setInterval(()=>{if(Date.now()-lastMsg>15000)fail('انقطع الاتصال بالمضيف')},2000)}
+function send(m){if(!G&&isHost)return;m.round=cur.round;isHost?act(G.players[0],m):link.send(m)}
+
+/* ---------- screens (same for host and players) ---------- */
+let cur;
+function render(v){cur=v;
+const s=[v.phase,v.round,v.done,v.secs,v.phase=='lobby'||v.phase=='result'?JSON.stringify(v.players):''].join('|');
+if(s!=sig){sig=s;draw(v)}
+if($('#sec')){$('#sec').textContent=v.left;$('#bar').style.width=v.left/(v.phase=='vote'?30:v.secs)*100+'%';$('#cnt').textContent=v.count;const z=$('#pz');if(z)z.textContent=v.paused?'كمّل المؤقت':'وقّف المؤقت'}}
+const hb=x=>isHost?`<div class="row" style="justify-content:center;margin-top:30px">${x}<button class="btn w sm" data-a="end">ارجع للوبي</button></div>`:'';
+const clock=(v,label)=>`<h3>الجولة ${v.round|0} من 8</h3><div class="meter"><i id="bar"></i></div><div class="d" style="font-size:3rem" id="sec"></div><p>${label}: <b id="cnt"></b></p><div class="card prompt">${esc(v.prompt)}</div>`;
+function draw(v){const n=v.players.length;
+if(v.phase=='lobby')return game(`<p class="d" style="font-size:2rem">كود الغرفة</p><div class="code">${esc(v.code)}</div><button class="btn sm w" data-a="copy">انسخ رابط الدعوة</button>
+<h2 style="margin-top:28px">${n} من 10</h2><div class="players">${v.players.map((p,k)=>`<div class="pl">${av(p.i|0)}${esc(p.name)}${p.host?' (المضيف)':''}${isHost&&k?`<br><button class="btn w sm" data-a="kick" data-v="${k}">طلّع</button>`:''}</div>`).join('')}</div>
+${isHost?`<div class="card"><h3>تحكّم المضيف</h3><div class="row" style="justify-content:center">${[30,45,60].map(t=>`<button class="btn sm ${v.secs==t?'b':'w'}" data-a="secs" data-v="${t}">${t} ثانية</button>`).join('')}</div><p><button class="btn g" data-a="start" ${n<3?'disabled':''} style="margin-top:20px">ابدأ اللعبة</button></p>${n<3?'<p>نحتاج 3 لاعبين على الأقل</p>':''}<p>خل هالصفحة مفتوحة والشاشة شغالة طول اللعب.</p></div>`:'<div class="card"><h3>ننتظر المضيف يبدأ…</h3></div>'}`);
+if(v.phase=='write')return game(`${clock(v,'أرسلوا')}<div class="card">${v.done?'<h3>وصل جوابك، ننتظر الباقين</h3>':'<label for="ans">جوابك</label><input id="ans" maxlength="50"><button class="btn o" data-a="answer">أرسل</button>'}</div>${hb('<button class="btn sm" data-a="pause" id="pz"></button><button class="btn sm w" data-a="skip">غيّر السؤال</button>')}`);
+if(v.phase=='vote')return game(`${clock(v,'صوّتوا')}${v.answers.map((a,k)=>`<button class="btn w opt" data-a="vote" data-v="${k}" ${a.mine||v.done?'disabled':''}>${esc(a.t)}${a.mine?' (جوابك)':''}</button>`).join('')}${v.done?'<h3>تم تصويتك</h3>':''}${hb('')}`);
+const top=[...v.players].sort((a,b)=>b.score-a.score),last=v.round==8,win=top.filter(p=>p.score==top[0].score);
+game(`${last?`<h2>الهَبّة راحت لـ<br>${win.map(p=>esc(p.name)).join(' و')}!</h2>${av(win[0].i|0)}`:`<h2>نتيجة الجولة ${v.round|0}</h2>`}
+${[...v.answers].sort((a,b)=>b.votes-a.votes).map(a=>`<div class="card"><h3>${esc(a.t)}</h3>${esc(a.by||'')}، الأصوات: ${a.votes|0}</div>`).join('')||'<p>محد جاوب هالجولة</p>'}
+<h2 style="margin-top:36px">الترتيب</h2>${top.map(p=>`<div class="rank">${av(p.i|0)}<span>${esc(p.name)}</span><span class="sp"></span>${p.score|0}</div>`).join('')}
+<p style="margin-top:30px">${isHost?`<button class="btn g" data-a="${last?'end':'next'}">${last?'نلعب مرة ثانية':'الجولة الجاية'}</button>`:last?'ننتظر المضيف لو تبون مرة ثانية':'المضيف يبدأ الجولة الجاية…'}</p>${last?'':hb('')}`)}
+
+addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,v=+b.dataset.v;
+const hostOnly={kick(){const p=G.players[v],c=conns[p.id];delete conns[p.id];G.players.splice(v,1);c&&(c.send({t:'no',why:'المضيف طلّعك من الغرفة'}),setTimeout(()=>c.close(),300))},
+secs(){G.secs=v},start,pause(){G.paused=!G.paused},skip(){nextRound()},next(){G.round++;nextRound()},end(){G.phase='lobby';G.round=0;G.players=G.players.filter(online)}};
+if(hostOnly[a]){if(isHost&&G){hostOnly[a]();sync()}return}
+if(a=='home'){leave();home()}else if(a=='how'){leave();home();$('#how').scrollIntoView()}
+else if(a=='create')entry(false);else if(a=='join')entry(true);
+else if(a=='doHost'){if(readName()){leave();host()}}
+else if(a=='doJoin'){const c=$('#code').value.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));if(!/^\d{4}$/.test(c))$('#err').textContent='اكتب كود من 4 أرقام';else if(readName())join(c)}
+else if(a=='answer'){const t=$('#ans').value.trim();t?send({t:'answer',text:t}):$('#ans').focus()}
+else if(a=='vote')send({t:'vote',k:v});
+else if(a=='copy')navigator.clipboard?.writeText(location.origin+location.pathname+'?room='+cur.code).then(()=>b.textContent='انتسخ').catch(()=>b.textContent='انسخ الكود يدوياً')});
+addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.tagName=='INPUT')$('[data-a=doHost],[data-a=doJoin],[data-a=answer]')?.click()});
+new URLSearchParams(location.search).get('room')?entry(true):home();
+</script>
+</body>
+</html>
